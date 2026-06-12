@@ -782,7 +782,7 @@
                 <div id="top-bar-user" style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">
                     TN-BENE-8832 | <span id="user-display-name">Jayachandran M</span> | <button class="btn"
                         style="padding: 6px 12px; font-size: 0.7rem; background: none; border: none; color: var(--accent); text-decoration: underline; cursor: pointer;"
-                        onclick="window.location.href='login.html'">Logout</button>
+                        onclick="logout()">Logout</button>
                 </div>
             </div>
 
@@ -1414,6 +1414,11 @@
     </div>
 
     <script>
+        // Session Guard
+        if (localStorage.getItem('tn_portal_session') !== 'active') {
+            window.location.href = 'login.html';
+        }
+
         const eligibilityQuestions = {
             scheme1: {
                 name: "Marriage Assistance Scheme",
@@ -1740,6 +1745,11 @@
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
+        }
+
+        function logout() {
+            localStorage.removeItem('tn_portal_session');
+            window.location.href = 'login.html';
         }
 
         // Initialize

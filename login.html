@@ -441,23 +441,20 @@
     <script>
 
         function handleLogin(event){
-
             event.preventDefault();
-
             const btn = document.getElementById("loginBtn");
-
             btn.innerHTML = "Authenticating...";
             btn.disabled = true;
 
             setTimeout(() => {
-
-                // Redirect to index.html (features page) after successful login
+                // Set session flag
+                localStorage.setItem('tn_portal_session', 'active');
+                // Redirect to index.html after successful login
                 window.location.href = 'index.html';
-
-            },1500);
+            }, 1000);
         }
 
-        // Attach submit listener in a robust way
+        // Attach submit listener
         const _form = document.getElementById('loginForm');
         if(_form){
             _form.addEventListener('submit', handleLogin);
